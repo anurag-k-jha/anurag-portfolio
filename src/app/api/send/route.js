@@ -1,28 +1,49 @@
-import { NextResponse } from "next/server";
 import { Resend } from "resend";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
-const fromEmail = process.env.FROM_EMAIL;
+export async function POST(request) {
+  const apiKey = process.env.RESEND_API_KEY;
+  const fromEmail = process.env.FROM_EMAIL;
 
-export async function POST(req, res) {
-  const { email, subject, message } = await req.json();
-  console.log(email, subject, message);
+  if (!apiKey || !fromEmail) {
+    return Response.json(
+      {
+        success: false,
+        message: "The contact email service is not configured yet.",
+      },
+      { status: 503 }
+    );
+  }
+
   try {
-    const data = await resend.emails.send({
+    const { email, subject, message } = await request.json();
+
+    if (!email || !subject || !message) {
+      return Response.json(
+        { success: false, message: "Please provide all required fields." },
+        { status: 400 }
+      );
+    }
+
+    const resend = new Resend(apiKey);
+
+    const result = await resend.emails.send({
       from: fromEmail,
-      to: [fromEmail, email],
+      to: [fromEmail],
+      replyTo: email,
       subject: subject,
-      react: (
-        <>
-          <h1>{subject}</h1>
-          <p>Thank you for contacting us!</p>
-          <p>New message submitted:</p>
-          <p>{message}</p>
-        </>
-      ),
+      text: message,
     });
-    return NextResponse.json(data);
+
+    return Response.json({
+      success: true,
+      data: result,
+    });
   } catch (error) {
-    return NextResponse.json({ error });
+    console.error("Contact email error:", error);
+
+    return Response.json(
+      { success: false, message: "Unable to send your message right now." },
+      { status: 500 }
+    );
   }
 }

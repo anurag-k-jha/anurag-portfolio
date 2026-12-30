@@ -8,13 +8,14 @@ const TAB_DATA = [
     title: "Skills",
     id: "skills",
     content: (
-      <ul className="list-disc pl-2">
-        <li>Node.js</li>
-        <li>Express</li>
-        <li>PostgreSQL</li>
-        <li>Sequelize</li>
-        <li>JavaScript</li>
-        <li>React</li>
+      <ul className="list-disc space-y-2 pl-5">
+        <li>JavaScript, HTML and CSS</li>
+        <li>React.js and Next.js</li>
+        <li>Node.js and Express.js</li>
+        <li>MongoDB and MySQL</li>
+        <li>Redux Toolkit and REST APIs</li>
+        <li>Git and GitHub</li>
+        <li>Docker and Jenkins — learning and practising</li>
       </ul>
     ),
   },
@@ -22,9 +23,16 @@ const TAB_DATA = [
     title: "Education",
     id: "education",
     content: (
-      <ul className="list-disc pl-2">
-        <li>Fullstack Academy of Code</li>
-        <li>University of California, Santa Cruz</li>
+      <ul className="list-disc space-y-2 pl-5">
+        <li>
+          B.Tech in Computer Science and Engineering (Lateral Entry) —
+          Lovely Professional University, expected June 2028.
+        </li>
+        <li>
+          Diploma in Computer Science and Engineering —
+          Lovely Professional University, completed July 2025.
+          CGPA: 8.14.
+        </li>
       </ul>
     ),
   },
@@ -32,9 +40,11 @@ const TAB_DATA = [
     title: "Certifications",
     id: "certifications",
     content: (
-      <ul className="list-disc pl-2">
-        <li>AWS Cloud Practitioner</li>
-        <li>Google Professional Cloud Developer</li>
+      <ul className="list-disc space-y-2 pl-5">
+        <li>NPTEL Cloud Computing — 84%</li>
+        <li>NPTEL AI for Management — 75%</li>
+        <li>NPTEL Probability and Statistics — 69%</li>
+        <li>NPTEL Software Testing — 62%</li>
       </ul>
     ),
   },
@@ -53,17 +63,23 @@ const AboutSection = () => {
   return (
     <section className="text-white" id="about">
       <div className="md:grid md:grid-cols-2 gap-8 items-center py-8 px-4 xl:gap-16 sm:py-16 xl:px-16">
-        <Image src="/images/about-image.png" width={500} height={500} />
+        <Image
+  src="/images/about-image.png"
+  alt="Illustration representing my background and interests in software development"
+  width={500}
+  height={500}
+/>
         <div className="mt-4 md:mt-0 text-left flex flex-col h-full">
           <h2 className="text-4xl font-bold text-white mb-4">About Me</h2>
-          <p className="text-base lg:text-lg">
-            I am a full stack web developer with a passion for creating
-            interactive and responsive web applications. I have experience
-            working with JavaScript, React, Redux, Node.js, Express, PostgreSQL,
-            Sequelize, HTML, CSS, and Git. I am a quick learner and I am always
-            looking to expand my knowledge and skill set. I am a team player and
-            I am excited to work with others to create amazing applications.
-          </p>
+          <p className="text-base leading-relaxed text-gray-300 lg:text-lg">
+  I am a Computer Science and Engineering student at Lovely Professional
+  University, interested in building practical web applications and solving
+  real-world problems through technology. I work with JavaScript, React,
+  Next.js and the MERN stack, and have developed projects involving
+  collaborative task management, AI-powered recommendations, blogging and
+  lost-and-found management systems. I am also exploring DevOps practices
+  and cloud technologies while strengthening my problem-solving skills.
+</p>
           <div className="flex flex-row justify-start mt-8">
             <TabButton
               selectTab={() => handleTabChange("skills")}
