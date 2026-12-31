@@ -13,7 +13,7 @@ const projects = [
     stack: ["Next.js", "MySQL", "Gemini AI", "Cloudinary"],
     category: "AI",
     gitUrl: "https://github.com/Mustbe112/Loss-And-Found",
-    previewUrl: "https://loss-and-found-mu.vercel.app/",
+    previewUrl: "https://pan-india-lost-and-found.vercel.app/",
     initials: "FB",
   },
   {
