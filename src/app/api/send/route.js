@@ -37,12 +37,21 @@ export async function POST(request) {
     const resend = new Resend(apiKey);
 
     const { data, error } = await resend.emails.send({
-      from: fromEmail,
-      to: ["anuragjha.direct@gmail.com"],
-      replyTo: email.trim(),
-      subject: subject.trim(),
-      text: message.trim(),
-    });
+  from: fromEmail,
+  to: ["anuragjha.direct@gmail.com"],
+  replyTo: email.trim(),
+  subject: subject.trim(),
+  text: `
+New message received through your portfolio contact form.
+
+Visitor Email: ${email.trim()}
+
+Subject: ${subject.trim()}
+
+Message:
+${message.trim()}
+  `,
+});
 
     if (error) {
       console.error("Resend rejected the email:", error);
