@@ -1,82 +1,105 @@
 "use client";
-import React from "react";
+
 import Image from "next/image";
+import Link from "next/link";
 import { TypeAnimation } from "react-type-animation";
 import { motion } from "framer-motion";
-import Link from "next/link";
 
-const HeroSection = () => {
+export default function HeroSection() {
   return (
-    <section className="lg:py-16">
-      <div className="grid grid-cols-1 sm:grid-cols-12">
+    <section id="home" className="scroll-mt-28 py-12 sm:py-16 lg:py-24">
+      <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
         <motion.div
-          initial={{ opacity: 0, scale: 0.5 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.5 }}
-          className="col-span-8 place-self-center text-center sm:text-left justify-self-start"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="lg:col-span-7"
         >
-          <h1 className="text-white mb-4 text-4xl sm:text-5xl lg:text-8xl lg:leading-normal font-extrabold">
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-400 to-secondary-600">
-              Hello, I&apos;m{" "}
-            </span>
-            <br></br>
-            <TypeAnimation
-              sequence={[
-                "Judy",
-                1000,
-                "Web Developer",
-                1000,
-                "Mobile Developer",
-                1000,
-                "UI/UX Designer",
-                1000,
-              ]}
-              wrapper="span"
-              speed={50}
-              repeat={Infinity}
-            />
-          </h1>
-          <p className="text-[#ADB7BE] text-base sm:text-lg mb-6 lg:text-xl">
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam,
-            voluptuous.
+          <p className="mb-4 text-sm font-semibold uppercase tracking-[0.25em] text-[#E11D48]">
+            Computer Science & Engineering
           </p>
-          <div>
+
+          <h1 className="mb-6 text-4xl font-bold leading-tight text-white sm:text-5xl lg:text-6xl">
+            Hello, I&apos;m
+            <span className="mt-2 block text-[#E11D48]">
+              <TypeAnimation
+                sequence={[
+                  "Anurag Kumar Jha",
+                  1800,
+                  "Full-Stack Developer",
+                  1400,
+                  "MERN Stack Developer",
+                  1400,
+                  "React.js Developer",
+                  1400,
+                  "Next.js Developer",
+                  1400,
+                  "Frontend Developer",
+                  1400,
+                  "Backend Developer",
+                  1400,
+                  "Software Testing Enthusiast",
+                  1400,
+                  "Cloud Computing Learner",
+                  1400,
+                  "DevOps Learner",
+                  1400,
+                  "AI Integration Enthusiast",
+                  1400,
+                  "Technical Writer",
+                  1400,
+                ]}
+                wrapper="span"
+                speed={45}
+                repeat={Infinity}
+              />
+            </span>
+          </h1>
+
+          <p className="mb-8 max-w-2xl text-base leading-8 text-[#A1A1AA] sm:text-lg">
+            I&apos;m a Computer Science and Engineering student at Lovely
+            Professional University, focused on building practical web
+            applications using JavaScript, React, Next.js and the MERN stack.
+            I enjoy solving problems, creating useful digital products, and
+            exploring AI integration, cloud computing and DevOps.
+          </p>
+
+          <div className="flex flex-col gap-4 sm:flex-row">
             <Link
               href="/#contact"
-              className="px-6 inline-block py-3 w-full sm:w-fit rounded-full mr-4 bg-gradient-to-br from-primary-500 to-secondary-500 hover:bg-slate-200 text-white"
+              className="inline-flex items-center justify-center rounded-full bg-[#E11D48] px-7 py-3 font-semibold text-white transition-colors hover:bg-[#BE123C] hover:text-white"
             >
-              Hire Me
+              Let&apos;s Connect
             </Link>
-            <Link
-              href="/"
-              className="px-1 inline-block py-1 w-full sm:w-fit rounded-full bg-gradient-to-br from-primary-500 to-secondary-500 hover:bg-slate-800 text-white mt-3"
+
+            <a
+              href="/resume.pdf"
+              download="Anurag_Kumar_Jha_Resume.pdf"
+              className="inline-flex items-center justify-center rounded-full border border-[#52525B] px-7 py-3 font-semibold text-white transition-colors hover:border-white hover:bg-white hover:text-[#18181B]"
             >
-              <span className="block bg-[#121212] hover:bg-slate-800 rounded-full px-5 py-2">
-                Download CV
-              </span>
-            </Link>
+              Download Resume
+            </a>
           </div>
         </motion.div>
+
         <motion.div
-          initial={{ opacity: 0, scale: 0.5 }}
+          initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.5 }}
-          className="col-span-4 place-self-center mt-4 lg:mt-0"
+          transition={{ duration: 0.6 }}
+          className="flex justify-center lg:col-span-5"
         >
-          <div className="rounded-full bg-[#181818] w-[250px] h-[250px] lg:w-[400px] lg:h-[400px] relative">
+          <div className="relative h-[280px] w-[280px] overflow-hidden rounded-2xl border border-[#3F3F46] bg-[#18181B] shadow-2xl sm:h-[360px] sm:w-[360px]">
             <Image
-              src="/images/hero-image.png"
-              alt="hero image"
-              className="absolute transform -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2"
-              width={300}
-              height={300}
+              src="/images/anurag-profile.jpg"
+              alt="Anurag Kumar Jha in formal attire"
+              fill
               priority
+              sizes="(max-width: 640px) 280px, 360px"
+              className="object-cover object-center"
             />
           </div>
         </motion.div>
       </div>
     </section>
   );
-};
-
-export default HeroSection;
+}

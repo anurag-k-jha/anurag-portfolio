@@ -1,128 +1,121 @@
 "use client";
-import React, { useState, useRef } from "react";
-import ProjectCard from "./ProjectCard";
-import ProjectTag from "./ProjectTag";
-import { motion, useInView } from "framer-motion";
 
-const projectsData = [
+import { useMemo, useState } from "react";
+import { motion } from "framer-motion";
+import ProjectCard from "./ProjectCard";
+
+const projects = [
   {
-    id: 1,
-    title: "React Portfolio Website",
-    description: "Project 1 description",
-    image: "/images/projects/1.png",
-    tag: ["All", "Web"],
-    gitUrl: "/",
-    previewUrl: "/",
+    title: "Findbase",
+    subtitle: "AI-Assisted Lost & Found Platform",
+    description:
+      "A lost-and-found platform using AI-assisted matching to help connect reported lost items with found-item records.",
+    stack: ["Next.js", "MySQL", "Gemini AI", "Cloudinary"],
+    category: "AI",
+    gitUrl: "https://github.com/Mustbe112/Loss-And-Found",
+    previewUrl: "https://loss-and-found-mu.vercel.app/",
+    initials: "FB",
   },
   {
-    id: 2,
-    title: "Potography Portfolio Website",
-    description: "Project 2 description",
-    image: "/images/projects/2.png",
-    tag: ["All", "Web"],
-    gitUrl: "/",
-    previewUrl: "/",
+    title: "TeamChecklist",
+    subtitle: "Collaborative Checklist Management System",
+    description:
+      "A MERN application for managing checklists, tasks, deadlines and collaborative team workflows.",
+    stack: ["MongoDB", "Express", "React", "Node.js"],
+    category: "MERN",
+    gitUrl: "https://github.com/anurag-k-jha/teamchecklist-management-system",
+    previewUrl: "https://teamchecklist-management-system.vercel.app/",
+    initials: "TC",
   },
   {
-    id: 3,
-    title: "E-commerce Application",
-    description: "Project 3 description",
-    image: "/images/projects/3.png",
-    tag: ["All", "Web"],
-    gitUrl: "/",
-    previewUrl: "/",
+    title: "Anurag Blog",
+    subtitle: "Full-Stack Blogging Platform",
+    description:
+      "A blogging platform built with the MERN stack, featuring blog content management and user interactions.",
+    stack: ["React", "Redux Toolkit", "Express", "MongoDB"],
+    category: "MERN",
+    gitUrl: "https://github.com/anurag-k-jha/anurag-blog-btech",
+    previewUrl: "https://anurag-blog-frontend.vercel.app/",
+    initials: "AB",
   },
   {
-    id: 4,
-    title: "Food Ordering Application",
-    description: "Project 4 description",
-    image: "/images/projects/4.png",
-    tag: ["All", "Mobile"],
-    gitUrl: "/",
-    previewUrl: "/",
+    title: "Smart Home Buyer Guide",
+    subtitle: "AI-Powered Appliance Recommendation Chatbot",
+    description:
+      "An AI chatbot that helps users compare smart-home appliance features and explore recommendations using Gemini API.",
+    stack: ["JavaScript", "HTML", "CSS", "Gemini API"],
+    category: "AI",
+    gitUrl: null,
+    previewUrl: "https://chat-anurag.netlify.app/",
+    initials: "AI",
   },
   {
-    id: 5,
-    title: "React Firebase Template",
-    description: "Authentication and CRUD operations",
-    image: "/images/projects/5.png",
-    tag: ["All", "Web"],
-    gitUrl: "/",
-    previewUrl: "/",
-  },
-  {
-    id: 6,
-    title: "Full-stack Roadmap",
-    description: "Project 5 description",
-    image: "/images/projects/6.png",
-    tag: ["All", "Web"],
-    gitUrl: "/",
-    previewUrl: "/",
+    title: "Laundry Slot",
+    subtitle: "Hostel Laundry Booking Frontend Prototype",
+    description:
+      "An interactive frontend prototype for exploring and booking hostel laundry slots. This is a prototype, not a production booking service.",
+    stack: ["React", "Frontend", "UI"],
+    category: "React",
+    gitUrl: "https://github.com/anurag-k-jha/Laundry-Slot",
+    previewUrl: "https://laundry-slot-pearl.vercel.app/",
+    initials: "LS",
   },
 ];
 
-const ProjectsSection = () => {
-  const [tag, setTag] = useState("All");
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true });
+const filters = ["All", "MERN", "React", "AI"];
 
-  const handleTagChange = (newTag) => {
-    setTag(newTag);
-  };
+export default function ProjectsSection() {
+  const [activeFilter, setActiveFilter] = useState("All");
 
-  const filteredProjects = projectsData.filter((project) =>
-    project.tag.includes(tag)
-  );
-
-  const cardVariants = {
-    initial: { y: 50, opacity: 0 },
-    animate: { y: 0, opacity: 1 },
-  };
+  const filteredProjects = useMemo(() => {
+    if (activeFilter === "All") return projects;
+    return projects.filter((project) => project.category === activeFilter);
+  }, [activeFilter]);
 
   return (
-    <section id="projects">
-      <h2 className="text-center text-4xl font-bold text-white mt-4 mb-8 md:mb-12">
-        My Projects
-      </h2>
-      <div className="text-white flex flex-row justify-center items-center gap-2 py-6">
-        <ProjectTag
-          onClick={handleTagChange}
-          name="All"
-          isSelected={tag === "All"}
-        />
-        <ProjectTag
-          onClick={handleTagChange}
-          name="Web"
-          isSelected={tag === "Web"}
-        />
-        <ProjectTag
-          onClick={handleTagChange}
-          name="Mobile"
-          isSelected={tag === "Mobile"}
-        />
+    <section id="projects" className="scroll-mt-28 py-16">
+      <div className="mb-10 text-center">
+        <p className="mb-3 text-sm font-semibold uppercase tracking-[0.25em] text-[#E11D48]">
+          Selected Work
+        </p>
+        <h2 className="text-3xl font-bold text-white sm:text-4xl">
+          Projects
+        </h2>
+        <p className="mx-auto mt-4 max-w-2xl text-[#A1A1AA]">
+          A selection of web applications and prototypes I have worked on.
+        </p>
       </div>
-      <ul ref={ref} className="grid md:grid-cols-3 gap-8 md:gap-12">
-        {filteredProjects.map((project, index) => (
-          <motion.li
-            key={index}
-            variants={cardVariants}
-            initial="initial"
-            animate={isInView ? "animate" : "initial"}
-            transition={{ duration: 0.3, delay: index * 0.4 }}
+
+      <div className="mb-10 flex flex-wrap justify-center gap-3">
+        {filters.map((filter) => (
+          <button
+            key={filter}
+            type="button"
+            onClick={() => setActiveFilter(filter)}
+            className={`rounded-full border px-5 py-2 text-sm font-medium transition-colors ${
+              activeFilter === filter
+                ? "border-[#E11D48] bg-[#E11D48] text-white"
+                : "border-[#3F3F46] text-[#D4D4D8] hover:border-[#E11D48] hover:text-white"
+            }`}
           >
-            <ProjectCard
-              key={project.id}
-              title={project.title}
-              description={project.description}
-              imgUrl={project.image}
-              gitUrl={project.gitUrl}
-              previewUrl={project.previewUrl}
-            />
-          </motion.li>
+            {filter === "MERN" ? "MERN Stack" : filter}
+          </button>
         ))}
-      </ul>
+      </div>
+
+      <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+        {filteredProjects.map((project, index) => (
+          <motion.div
+            key={project.title}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.35, delay: index * 0.05 }}
+          >
+            <ProjectCard {...project} />
+          </motion.div>
+        ))}
+      </div>
     </section>
   );
-};
-
-export default ProjectsSection;
+}

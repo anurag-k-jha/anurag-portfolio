@@ -1,14 +1,13 @@
-import React from "react";
-
-const Footer = () => {
+export default function Footer() {
   return (
-    <footer className="footer border z-10 border-t-[#33353F] border-l-transparent border-r-transparent text-white">
-      <div className="container p-12 flex justify-between">
-        <span>LOGO</span>
-        <p className="text-slate-600">All rights reserved.</p>
-      </div>
+    <footer className="border-t border-[#27272A] px-5 py-8 text-center">
+      <p className="text-sm font-semibold tracking-wide text-white">
+        ANURAG <span className="text-[#E11D48]">JHA.</span>
+      </p>
+
+      <p className="mt-3 text-sm text-[#71717A]">
+        © {new Date().getFullYear()} Anurag Kumar Jha. All rights reserved.
+      </p>
     </footer>
   );
-};
-
-export default Footer;
+}

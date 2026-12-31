@@ -1,35 +1,93 @@
-import React from "react";
 import { CodeBracketIcon, EyeIcon } from "@heroicons/react/24/outline";
-import Link from "next/link";
 
-const ProjectCard = ({ imgUrl, title, description, gitUrl, previewUrl }) => {
+export default function ProjectCard({
+  title,
+  subtitle,
+  description,
+  stack,
+  gitUrl,
+  previewUrl,
+  initials,
+}) {
   return (
-    <div>
-      <div
-        className="h-52 md:h-72 rounded-t-xl relative group"
-        style={{ background: `url(${imgUrl})`, backgroundSize: "cover" }}
-      >
-        <div className="overlay items-center justify-center absolute top-0 left-0 w-full h-full bg-[#181818] bg-opacity-0 hidden group-hover:flex group-hover:bg-opacity-80 transition-all duration-500 ">
-          <Link
-            href={gitUrl}
-            className="h-14 w-14 mr-2 border-2 relative rounded-full border-[#ADB7BE] hover:border-white group/link"
-          >
-            <CodeBracketIcon className="h-10 w-10 text-[#ADB7BE] absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2  cursor-pointer group-hover/link:text-white" />
-          </Link>
-          <Link
-            href={previewUrl}
-            className="h-14 w-14 border-2 relative rounded-full border-[#ADB7BE] hover:border-white group/link"
-          >
-            <EyeIcon className="h-10 w-10 text-[#ADB7BE] absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2  cursor-pointer group-hover/link:text-white" />
-          </Link>
+    <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-[#27272A] bg-[#18181B] transition duration-300 hover:-translate-y-1 hover:border-[#52525B]">
+      <div className="relative flex h-44 items-center justify-center overflow-hidden bg-gradient-to-br from-[#27272A] via-[#18181B] to-[#3F1D2B]">
+        <span className="text-6xl font-black tracking-widest text-white/10">
+          {initials}
+        </span>
+
+        <div className="absolute inset-0 flex items-center justify-center gap-4 bg-black/55 opacity-100 transition sm:opacity-0 sm:hover:opacity-100">
+          {gitUrl && (
+            <a
+              href={gitUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`View ${title} source code on GitHub`}
+              title="View source code"
+              className="rounded-full border border-white/50 p-3 text-white transition hover:bg-white hover:text-black"
+            >
+              <CodeBracketIcon className="h-6 w-6" />
+            </a>
+          )}
+
+          {previewUrl && (
+            <a
+              href={previewUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Open ${title} live demo`}
+              title="Open live demo"
+              className="rounded-full border border-white/50 p-3 text-white transition hover:bg-white hover:text-black"
+            >
+              <EyeIcon className="h-6 w-6" />
+            </a>
+          )}
         </div>
       </div>
-      <div className="text-white rounded-b-xl mt-3 bg-[#181818]py-6 px-4">
-        <h5 className="text-xl font-semibold mb-2">{title}</h5>
-        <p className="text-[#ADB7BE]">{description}</p>
-      </div>
-    </div>
-  );
-};
 
-export default ProjectCard;
+      <div className="flex flex-1 flex-col p-5">
+        <h3 className="text-xl font-bold text-white">{title}</h3>
+        <p className="mt-1 text-sm font-medium text-[#E11D48]">{subtitle}</p>
+
+        <p className="mt-4 flex-1 text-sm leading-7 text-[#A1A1AA]">
+          {description}
+        </p>
+
+        <div className="mt-5 flex flex-wrap gap-2">
+          {stack.map((item) => (
+            <span
+              key={item}
+              className="rounded-full border border-[#3F3F46] px-3 py-1 text-xs text-[#D4D4D8]"
+            >
+              {item}
+            </span>
+          ))}
+        </div>
+
+        <div className="mt-5 flex flex-wrap gap-4 text-sm">
+          {gitUrl && (
+            <a
+              href={gitUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-white underline decoration-[#E11D48] underline-offset-4 hover:text-[#E11D48]"
+            >
+              Source Code
+            </a>
+          )}
+
+          {previewUrl && (
+            <a
+              href={previewUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-white underline decoration-[#E11D48] underline-offset-4 hover:text-[#E11D48]"
+            >
+              Live Demo
+            </a>
+          )}
+        </div>
+      </div>
+    </article>
+  );
+}
