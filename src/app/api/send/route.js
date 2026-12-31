@@ -17,32 +17,58 @@ export async function POST(request) {
   try {
     const { email, subject, message } = await request.json();
 
-    if (!email || !subject || !message) {
+    if (
+      !email ||
+      !subject ||
+      !message ||
+      typeof email !== "string" ||
+      typeof subject !== "string" ||
+      typeof message !== "string"
+    ) {
       return Response.json(
-        { success: false, message: "Please provide all required fields." },
+        {
+          success: false,
+          message: "Please provide all required fields.",
+        },
         { status: 400 }
       );
     }
 
     const resend = new Resend(apiKey);
 
-    const result = await resend.emails.send({
+    const { data, error } = await resend.emails.send({
       from: fromEmail,
-      to: [fromEmail],
-      replyTo: email,
-      subject: subject,
-      text: message,
+      to: ["anuragjha.direct@gmail.com"],
+      replyTo: email.trim(),
+      subject: subject.trim(),
+      text: message.trim(),
     });
+
+    if (error) {
+      console.error("Resend rejected the email:", error);
+
+      return Response.json(
+        {
+          success: false,
+          message: "Resend could not send your message. Please try again later.",
+        },
+        { status: 502 }
+      );
+    }
 
     return Response.json({
       success: true,
-      data: result,
+      message: "Your message has been sent successfully.",
+      id: data?.id,
     });
   } catch (error) {
     console.error("Contact email error:", error);
 
     return Response.json(
-      { success: false, message: "Unable to send your message right now." },
+      {
+        success: false,
+        message: "Unable to send your message right now.",
+      },
       { status: 500 }
     );
   }
