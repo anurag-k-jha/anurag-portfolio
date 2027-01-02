@@ -82,10 +82,26 @@ const achievements = [
   {
     tag: "Patent",
     text: "Published Indian Patent (IN202411093544 A1) — Co-inventor of a Hybrid Solar and Rainwater-Powered Micro-Hydropower Rooftop Energy System (Published June 2026), featuring IoT sensor telemetry and a full-stack web/mobile energy management platform.",
+    links: [
+      {
+        label: "View Patent Publication PDF",
+        url: "https://drive.google.com/file/d/13e9USR5ALc7B8N0B356Nof_CQGH700wv/view?usp=sharing",
+      },
+    ],
   },
   {
     tag: "Internship",
-    text: "Completed a full-stack web development internship at CodeTown EdTech Private Limited (October 2023 – January 2024).",
+    text: "Full Stack Web Developer Intern at CodeTown EdTech Private Limited (Oct 2023 – Jan 2024) — Built frontend and backend features, configured databases, and collaborated on admin workflows.",
+    links: [
+      {
+        label: "Verify Certificate",
+        url: "https://www.cert.devtown.in/verify/1tOOqC",
+      },
+      {
+        label: "Verify LOR",
+        url: "https://www.cert.devtown.in/verify/Z1B6hER",
+      },
+    ],
   },
 ];
 
@@ -222,19 +238,36 @@ export default function AboutSection() {
           )}
 
           {activeTab === "Achievements" && (
-            <div className="space-y-3">
-              {achievements.map((item) => (
-                <div
-                  key={item.text}
-                  className="rounded-2xl border border-zinc-800/90 bg-[#18181B] p-5 transition hover:border-zinc-700"
-                >
-                  <span className="mb-2 inline-block rounded-md border border-[#E11D48]/30 bg-[#E11D48]/10 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-rose-300">
-                    {item.tag}
-                  </span>
-                  <p className="text-sm leading-7 text-zinc-200">{item.text}</p>
-                </div>
-              ))}
-            </div>
+            <div className="space-y-4">
+  {achievements.map((item, index) => (
+    <div
+      key={index}
+      className="p-4 rounded-xl border border-neutral-800 bg-neutral-900/50"
+    >
+      <span className="inline-block px-2.5 py-0.5 text-xs font-semibold rounded-md bg-indigo-500/10 text-indigo-400 mb-2">
+        {item.tag}
+      </span>
+      <p className="text-sm text-neutral-300 leading-relaxed">{item.text}</p>
+
+      {item.links && item.links.length > 0 && (
+        <div className="flex flex-wrap gap-3 mt-3">
+          {item.links.map((link, linkIndex) => (
+            <a
+              key={linkIndex}
+              href={link.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-indigo-400 hover:text-indigo-300 underline underline-offset-4 transition-colors"
+            >
+              {link.label} ↗
+            </a>
+          ))}
+        </div>
+      )}
+    </div>
+  ))}
+</div>
+
           )}
         </div>
       </div>
