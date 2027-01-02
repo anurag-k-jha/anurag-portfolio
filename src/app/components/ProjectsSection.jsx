@@ -53,7 +53,7 @@ const projects = [
     title: "Laundry Slot",
     subtitle: "Hostel Laundry Booking Frontend Prototype",
     description:
-      "An interactive frontend prototype for exploring and booking hostel laundry slots. This is a prototype, not a production booking service.",
+      "An interactive frontend prototype for exploring and booking hostel laundry slots. Prototype only, not a production booking service.",
     stack: ["React", "Frontend", "UI"],
     category: "React",
     gitUrl: "https://github.com/anurag-k-jha/Laundry-Slot",
@@ -73,41 +73,60 @@ export default function ProjectsSection() {
   }, [activeFilter]);
 
   return (
-    <section id="projects" className="scroll-mt-28 py-16">
+    <section
+      id="projects"
+      className="scroll-mt-28 border-t border-white/[0.07] py-20"
+    >
       <div className="mb-10 text-center">
-        <p className="mb-3 text-sm font-semibold uppercase tracking-[0.25em] text-[#E11D48]">
+        <p className="mb-3 text-xs font-semibold uppercase tracking-[0.25em] text-[#E11D48]">
           Selected Work
         </p>
-        <h2 className="text-3xl font-bold text-white sm:text-4xl">
+        <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
           Projects
         </h2>
-        <p className="mx-auto mt-4 max-w-2xl text-[#A1A1AA]">
-          A selection of web applications and prototypes I have worked on.
+        <p className="mx-auto mt-3 max-w-2xl text-sm text-[#A1A1AA] sm:text-base">
+          Production apps, AI tools, and interactive prototypes built across the
+          stack.
         </p>
       </div>
 
-      <div className="mb-10 flex flex-wrap justify-center gap-3">
-        {filters.map((filter) => (
-          <button
-            key={filter}
-            type="button"
-            onClick={() => setActiveFilter(filter)}
-            className={`rounded-full border px-5 py-2 text-sm font-medium transition-colors ${
-              activeFilter === filter
-                ? "border-[#E11D48] bg-[#E11D48] text-white"
-                : "border-[#3F3F46] text-[#D4D4D8] hover:border-[#E11D48] hover:text-white"
-            }`}
-          >
-            {filter === "MERN" ? "MERN Stack" : filter}
-          </button>
-        ))}
+      <div className="mb-10 flex flex-wrap justify-center gap-2.5">
+        {filters.map((filter) => {
+          const count =
+            filter === "All"
+              ? projects.length
+              : projects.filter((p) => p.category === filter).length;
+          const active = activeFilter === filter;
+
+          return (
+            <button
+              key={filter}
+              type="button"
+              onClick={() => setActiveFilter(filter)}
+              className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition-all ${
+                active
+                  ? "border-[#E11D48] bg-[#E11D48] text-white shadow-md shadow-[#E11D48]/25"
+                  : "border-white/10 bg-[#18181B]/80 text-[#D4D4D8] hover:border-[#E11D48]/60 hover:text-white"
+              }`}
+            >
+              <span>{filter === "MERN" ? "MERN Stack" : filter}</span>
+              <span
+                className={`rounded-full px-1.5 py-0.2 text-[11px] ${
+                  active ? "bg-white/20 text-white" : "bg-white/5 text-[#A1A1AA]"
+                }`}
+              >
+                {count}
+              </span>
+            </button>
+          );
+        })}
       </div>
 
       <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
         {filteredProjects.map((project, index) => (
           <motion.div
             key={project.title}
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.35, delay: index * 0.05 }}
